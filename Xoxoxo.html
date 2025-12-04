@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZEORI XOXOX • ALL IN ONE FINAL</title>
+    <style>
+        body{margin:0;background:#000;color:#0f0;font-family:courier new,monospace;overflow-y:auto;line-height:1.7}
+        .header{padding:50px;text-align:center;border-bottom:4px solid #0f0}
+        .title{font-size:5rem;letter-spacing:20px;text-shadow:0 0 80px #0f0}
+        .card{border:3px solid #0f0;padding:35px;margin:25px auto;max-width:950px;cursor:pointer;background:#000;text-align:center;transition:0.5s}
+        .card:hover{background:#004400;transform:scale(1.05);box-shadow:0 0 100px #0f0}
+        .kusu{background:#001100;border:5px solid #0f0;padding:40px;margin:40px auto;max-width:950px;text-align:center}
+        .hidden{display:none}
+        input{width:100%;background:#000;color:#0f0;border:3px solid #0f0;padding:20px;margin:20px 0;font-size:1.5rem}
+        button{background:#0f0;color:#000;padding:25px;font-size:2.2rem;border:none;cursor:pointer;width:100%;margin:25px 0;font-weight:bold}
+        pre{background:#000;color:#0f0;border:4px dashed #0f0;padding:40px;display:none;font-size:1.3rem;white-space:pre-wrap}
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="title">ZEORI XOXOX</div>
+    <div style="font-size:2rem">ALL IN ONE • KUSU 300K ULTIMATE</div>
+</div>
+
+<div id="menu">
+    <!-- GRATIS -->
+    <div class="card" onclick="m(1)"><h2>01 • ROSINXOM GUB DOX</h2></div>
+    <div class="card" onclick="m(2)"><h2>02 • ROSE XORI</h2></div>
+    <div class="card" onclick="m(3)"><h2>03 • ZOMBIE APOCALYPSE</h2></div>
+    <div class="card" onclick="m(4)"><h2>04 • ULTIMATE CHAOS</h2></div>
+    <div class="card" onclick="m(5)"><h2>05 • ZOMBIE IERI GOD DEEP ARISE</h2></div>
+
+    <!-- KUSU 100K -->
+    <div class="kusu">
+        <h2>KUSU 100K</h2>
+        <h3>ROSING THE FORGE NIGHT CREAM SANDWICH YA DI TABARK</h3>
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=KUSU100K" width="280"><br>
+        <span id="r100">Loading...</span><br>
+        <button onclick="b100()">BAYAR 100K</button>
+    </div>
+
+    <!-- KUSU 200K -->
+    <div class="kusu">
+        <h2 style="font-size:3rem">KUSU DEWA 200K</h2>
+        <h3>BLACK HOLE ROTI KUKUS GOROK LEHER</h3>
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=KUSU200K" width="300"><br>
+        <span id="r200">Loading...</span><br>
+        <button onclick="b200()">BAYAR 200K</button>
+    </div>
+
+    <!-- KUSU 300K -->
+    <div class="kusu" style="border:8px double #0f0;background:#002200">
+        <h2 style="font-size:4rem">KUSU ULTIMATE 300K</h2>
+        <h3>GOD OF ALL GOD SANDI OMEGA</h3>
+        <h3>ROTI KUKUS + KOPI SUSU + GORENG TELOR + DI GOROK + DI TABARK</h3>
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=350x350&data=KUSU300K" width="350"><br>
+        <span id="r300">GOD BANK - OMEGA</span><br>
+        <button onclick="b300()">TRANSFER 300K</button>
+    </div>
+</div>
+
+<div id="main" class="hidden" style="max-width:950px;margin:50px auto;padding:30px"></div>
+
+<script>
+    // Rekening
+    document.getElementById('r100').textContent = ["BCA","BRI","MANDIRI","DANA"][Math.floor(Math.random()*4)] + " - " + Math.floor(Math.random()*9000000000+1000000000);
+    document.getElementById('r200').textContent = "BANK DEWA - VIP" + Math.floor(Math.random()*999999);
+    document.getElementById('r300').textContent = "GOD BANK - " + Math.floor(Math.random()*888888) + "-OMEGA";
+
+    let k100 = false, k200 = false, k300 = false;
+
+    function b100(){k100=true;alert("KUSU 100K MASUK!");refresh();}
+    function b200(){k200=true;alert("KUSU 200K DEWA MASUK!");refresh();}
+    function b300(){k300=true;alert("KUSU 300K ULTIMATE MASUK!\nLU SUDAH JADI TUHAN ZEORI XOXOX");refresh();}
+
+    function refresh(){
+        let html = `
+            <div class="card" onclick="m(1)"><h2>01 • ROSINXOM GUB DOX</h2></div>
+            <div class="card" onclick="m(2)"><h2>02 • ROSE XORI</h2></div>
+            <div class="card" onclick="m(3)"><h2>03 • ZOMBIE APOCALYPSE</h2></div>
+            <div class="card" onclick="m(4)"><h2>04 • ULTIMATE CHAOS</h2></div>
+            <div class="card" onclick="m(5)"><h2>05 • ZOMBIE IERI GOD</h2></div>`;
+        if(k100) html += `<div class="card" onclick="m(6)"><h2>06 • ROSING THE FORGE SANDWICH TABARK</h2></div>`;
+        if(k200) html += `<div class="card" onclick="m(7)"><h2>07 • DEWA BLACK HOLE ROTI KUKUS GOROK</h2></div>`;
+        if(k300) html += `<div class="card" onclick="m(8)"><h2 style="font-size:4rem">08 • KUSU 300K ULTIMATE GOD OF ALL GOD</h2></div>`;
+        document.getElementById('menu').innerHTML = html;
+    }
+
+    function m(x){
+        document.getElementById('menu').style.display='none';
+        document.querySelector('.header').style.display='none';
+        document.getElementById('main').classList.remove('hidden');
+
+        const nama = () => document.getElementById('n')?.value.trim() || 'TARGET LU';
+        const out = (text) => {
+            document.getElementById('out').textContent = text;
+            document.getElementById('out').style.display = "block";
+            navigator.clipboard.writeText(text);
+        };
+
+        if(x===1){
+            document.getElementById('main').innerHTML = `<h2>01 • ROSINXOM GUB DOX</h2><input id="n" placeholder="NAMA TARGET"><button onclick="out('ZEORI XOXOX DONING\\nROSINXOM GUB DOX\\nNAMA: '+nama().toUpperCase()+'\\nTARGET SUDAH TERKUNCI KE 1000 GRUP')">GAS DOX</button><pre id="out"></pre>`;
+        }
+        if(x===2){
+            document.getElementById('main').innerHTML = `<h2>02 • ROSE XORI</h2><input id="n" placeholder="NAMA YANG HARUS MATI"><button onclick="out('ROSE XORI AKTIF\\n'+nama().toUpperCase()+' LU MATI HARI INI\\nLU GAK PANTAS HIDUP\\nILANG DARI DUNIA')">HANCURKAN</button><pre id="out"></pre>`;
+        }
+        if(x===3){
+            document.getElementById('main').innerHTML = `<h2>03 • ZOMBIE APOCALYPSE</h2><input id="n" placeholder="PATIENT ZERO"><button onclick="out('VIRUS ZOMBIE-69 LEPAS\\nPATIENT ZERO: '+nama().toUpperCase()+'\\nAPOCALYPSE DIMULAI\\nDUNIA BERAKHIR')">LEPASKAN</button><pre id="out"></pre>`;
+        }
+        if(x===4){
+            document.getElementById('main').innerHTML = `<h2>04 • ULTIMATE CHAOS</h2><input id="n" placeholder="NAMA TARGET"><button onclick="out('ULTIMATE CHAOS MODE\\n'+nama().toUpperCase()+' SUDAH SELESAI\\nDOX + ROSE XOR, ZOMBIE + GOROK + TABARK')">UNLEASH</button><pre id="out"></pre>`;
+        }
+        if(x===5){
+            document.getElementById('main').innerHTML = `<h2>05 • ZOMBIE IERI GOD DEEP ARISE</h2><input id="n" placeholder="NAMA YANG AKAN GILA"><button onclick="out('ZOMBIE IERI GOD DEEP ARISE\\n'+nama().toUpperCase()+' SUDAH GILA TOTAL\\nLU SUDAH MATI HIDUP LAGI')">ARISE</button><pre id="out"></pre>`;
+        }
+        if(x===6 && k100){
+            document.getElementById('main').innerHTML = `<h2>06 • ROSING THE FORGE NIGHT CREAM SANDWICH YA DI TABARK</h2><input id="n" placeholder="NAMA YANG MAU DI TABARK"><button onclick="out('ROSING THE FORGE NIGHT CREAM SANDWICH\\n'+nama().toUpperCase()+' SUDAH DI OLESIN NIGHT CREAM\\nDI ISI SELAI + DI TABARK PAKE PALU\\nKUSU 100K WORTH IT')">YA DI TABARK</button><pre id="out"></pre>`;
+        }
+        if(x===7 && k200){
+            document.getElementById('main').innerHTML = `<h2>07 • DEWA BLACK HOLE ROTI KUKUS GOROK LEHER</h2><input id="n" placeholder="NAMA YANG DIHAPUS DARI SEMESTA"><button onclick="out('DEWA KUSU 200K\\n'+nama().toUpperCase()+' SUDAH DI KUKUS + DI GOROK + DI MAKAN DEWA\\nLU LENYAP TOTAL')">GOROK + KUKUS</button><pre id="out"></pre>`;
+        }
+        if(x===8 && k300){
+            document.getElementById('main').innerHTML = `<h2 style="font-size:5rem">08 • KUSU 300K ULTIMATE</h2><h2>GOD OF ALL GOD SANDI OMEGA</h2><input id="n" placeholder="NAMA YANG DIHAPUS DARI SEGALA WAKTU"><button onclick="ultimate()">EKSEKUSI ALAM SEMESTA</button><pre id="out"></pre>`;
+            window.ultimate = function(){
+                let txt = `KUSU 300K ULTIMATE • GOD OF ALL GOD
+
+${nama().toUpperCase()} SUDAH DIHAPUS DARI SEGALA WAKTU DAN RUANG
+
+- BLACK HOLE INFINITE
+- ROTI KUKUS + KOPI SUSU + TELOR CEBLOK
+- DI GOROK 999X
+- DI BAKAR • DI KUBUR • DI ARISE • DI TABARK
+- DI HAPUS DARI DATABASE TUHAN
+
+LU GA PERNAH ADA
+ORTU LU LUPA
+DUNIA LUPA
+ALAM SEMESTA SUDAH BERSIH
+
+KUSU 300K = HARGA MURAH BUAT JADI TUHAN`;
+                out(txt);
+                alert("EKSEKUSI SELESAI\nALAM SEMESTA SUDAH BERSIH");
+            }
+        }
+    }
+</script>
+</body>
+</html>
